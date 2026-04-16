@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chrisa Cosmetics</title>
+ <link rel="stylesheet" type="text/css" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500&display=swap">
+</head>
+
+<body>
+
+<nav>
+  <div class="logo" onclick="go('home')">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8 2 5 5 5 9c0 2.5 1.2 4.7 3 6.1V18h8v-2.9c1.8-1.4 3-3.6 3-6.1 0-4-3-7-7-7z" fill="white" fill-opacity=".92"/><path d="M9 18h6v1.5C15 20.3 14.3 21 13.5 21h-3C9.7 21 9 20.3 9 19.5V18z" fill="white" fill-opacity=".65"/><circle cx="12" cy="9" r="2.5" fill="white" fill-opacity=".35"/></svg>
+    </div>
+    <div style="display:flex;flex-direction:column;line-height:1">
+      <span class="logo-name">Chrisa</span>
+      <span class="logo-sub">Cosmetics</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="go('home')" id="n-home" class="active">Home</a></li>
+    <li><a href="#" onclick="go('products')" id="n-products">Products</a></li>
+    <li><a href="#" onclick="go('shop')" id="n-shop">Shop</a></li>
+    <li><a href="#" onclick="go('about')" id="n-about">About</a></li>
+    <li><a href="#" onclick="go('blog')" id="n-blog">News &amp; Blog</a></li>
+    <li><a href="#" onclick="go('contact')" id="n-contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <span id="timeBadge" style="font-size:16px">☀️</span>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Night</button>
+    <button class="cart-btn" id="cartBtn">Cart (0)</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-eyebrow">New Collection 2025</div>
+    <h1>Beauty That Speaks<br>For Itself</h1>
+    <p>Luxurious cosmetics crafted with nature's finest ingredients, designed to enhance your natural radiance.</p>
+    <button class="btn-primary" onclick="go('shop')">Shop Now</button>
+    <button class="btn-outline" onclick="go('products')">Explore All</button>
+  </div>
+
+  <section>
+    <div class="section-title">
+      <h2>Shop by Category</h2>
+      <div class="divider"></div>
+      <p>Explore our curated selection of luxury beauty products</p>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card" onclick="shopCat('Skincare')"><div class="cat-img"><img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&q=80" alt="Skincare" loading="lazy" onerror="this.style.display='none'"></div><div class="cat-label"><h3>Skincare</h3><p>24 products</p></div></div>
+      <div class="cat-card" onclick="shopCat('Makeup')"><div class="cat-img"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" alt="Makeup" loading="lazy" onerror="this.style.display='none'"></div><div class="cat-label"><h3>Makeup</h3><p>38 products</p></div></div>
+      <div class="cat-card" onclick="shopCat('Haircare')"><div class="cat-img"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80" alt="Haircare" loading="lazy" onerror="this.style.display='none'"></div><div class="cat-label"><h3>Haircare</h3><p>16 products</p></div></div>
+      <div class="cat-card" onclick="shopCat('Bodycare')"><div class="cat-img"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80" alt="Bodycare" loading="lazy" onerror="this.style.display='none'"></div><div class="cat-label"><h3>Bodycare</h3><p>20 products</p></div></div>
+      <div class="cat-card" onclick="shopCat('Fragrances')"><div class="cat-img"><img src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=400&q=80" alt="Fragrances" loading="lazy" onerror="this.style.display='none'"></div><div class="cat-label"><h3>Fragrances</h3><p>12 products</p></div></div>
+      <div class="cat-card" onclick="shopCat('Accessories')"><div class="cat-img"><img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=400&q=80" alt="Accessories" loading="lazy" onerror="this.style.display='none'"></div><div class="cat-label"><h3>Accessories</h3><p>15 products</p></div></div>
+      <div class="cat-card" onclick="shopCat('Nailscare')"><div class="cat-img"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80" alt="Nailscare" loading="lazy" onerror="this.style.display='none'"></div><div class="cat-label"><h3>Nailscare</h3><p>18 products</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><h2>Best Sellers</h2><div class="divider"></div><p>Our most loved products by thousands of customers</p></div>
+    <div class="products-grid" id="grid-best"></div>
+  </section>
+
+  <section>
+    <div class="section-title"><h2>New Arrivals</h2><div class="divider"></div><p>Fresh from our lab to your beauty shelf</p></div>
+    <div class="products-grid" id="grid-new"></div>
+  </section>
+
+  <div class="testimonials-wrap">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-title"><h2>What Our Customers Say</h2><div class="divider"></div></div>
+      <div class="test-grid">
+        <div class="test-card"><p class="quote">"Chrisa's rose serum transformed my skin in just two weeks. I've never received so many compliments on my glow!"</p><div class="test-author"><div class="avatar">S</div><div><h4>Sofia M.</h4><p>Verified ★★★★★</p></div></div></div>
+        <div class="test-card"><p class="quote">"The velvet lip collection is absolutely stunning. Long-lasting, comfortable, and the shades are perfection."</p><div class="test-author"><div class="avatar">A</div><div><h4>Amara K.</h4><p>Verified ★★★★★</p></div></div></div>
+        <div class="test-card"><p class="quote">"I love that Chrisa uses natural ingredients. My sensitive skin has never been happier. Worth every penny!"</p><div class="test-author"><div class="avatar">L</div><div><h4>Laura P.</h4><p>Verified ★★★★☆</p></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="newsletter">
+    <h2>Join the Chrisa Circle</h2>
+    <p>Subscribe for exclusive offers, beauty tips, and early access to new collections.</p>
+    <div class="nl-form"><input type="email" placeholder="Your email address"><button onclick="toast('Welcome to the Chrisa Circle!')">Subscribe</button></div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col"><h4>Chrisa Cosmetics</h4><p>Luxury beauty crafted with care. Celebrating every skin, every tone, every story.</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="go('home')">Home</a></li><li><a href="#" onclick="go('products')">Products</a></li><li><a href="#" onclick="go('shop')">Shop</a></li><li><a href="#" onclick="go('about')">About Us</a></li></ul></div>
+      <div class="footer-col"><h4>Categories</h4><ul><li><a href="#" onclick="shopCat('Skincare')">Skincare</a></li><li><a href="#" onclick="shopCat('Makeup')">Makeup</a></li><li><a href="#" onclick="shopCat('Fragrances')">Fragrances</a></li><li><a href="#" onclick="shopCat('Nailscare')">Nailscare</a></li></ul></div>
+      <div class="footer-col"><h4>Help</h4><ul><li><a href="#" onclick="go('contact')">Contact Us</a></li><li><a href="#">Shipping Policy</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Chrisa Cosmetics. All rights reserved. Made with love for beauty lovers worldwide.</div>
+  </footer>
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div class="page" id="page-products">
+  <div class="page-hero"><div class="eyebrow">Our Collection</div><h1>All Products</h1><p>Discover the full Chrisa Cosmetics range.</p></div>
+  <section><div class="shop-filter" id="filter-products"></div><div class="products-grid" id="grid-all"></div></section>
+</div>
+
+<!-- SHOP PAGE -->
+<div class="page" id="page-shop">
+  <div class="page-hero"><div class="eyebrow">Chrisa Shop</div><h1>Beauty Boutique</h1><p>Shop by category and find your perfect match.</p></div>
+  <section><div class="shop-filter" id="filter-shop"></div><div class="products-grid" id="grid-shop"></div></section>
+</div>
+
+<!-- DETAIL PAGE -->
+<div class="page" id="page-detail">
+  <button class="back-btn" id="detailBack">&#8592; Back</button>
+  <div class="detail-wrap" id="detailContent"></div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="page-about">
+  <div class="page-hero"><div class="eyebrow">Our Story</div><h1>About Chrisa Cosmetics</h1><p>Born from a passion for natural beauty, crafted to celebrate every skin.</p></div>
+  <div class="about-grid">
+    <div class="about-img"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=800&q=80" alt="About Chrisa" loading="lazy" onerror="this.style.background='var(--bg3)'"></div>
+    <div>
+      <h2 style="font-size:1.5rem;font-weight:400;margin-bottom:1rem">A Brand Built on Beauty &amp; Integrity</h2>
+      <p style="color:var(--text2);font-size:.88rem;line-height:1.8;margin-bottom:.9rem;font-family:Arial,sans-serif">Founded in 2018, Chrisa Cosmetics began as a small-batch, artisan studio with a singular mission: create luxurious beauty products that are kind to your skin and the planet.</p>
+      <p style="color:var(--text2);font-size:.88rem;line-height:1.8;font-family:Arial,sans-serif">Today, we serve over 200,000 customers worldwide, staying true to our commitment of clean ingredients, sustainable packaging, and cruelty-free formulations.</p>
+    </div>
+  </div>
+  <div class="values-grid">
+    <div class="value-card"><span class="value-icon">🌱</span><h3>Clean Ingredients</h3><p>Free from parabens, sulfates, and artificial dyes.</p></div>
+    <div class="value-card"><span class="value-icon">🐰</span><h3>Cruelty Free</h3><p>We never test on animals. Always kind, always ethical.</p></div>
+    <div class="value-card"><span class="value-icon">♻️</span><h3>Sustainable</h3><p>80% of our packaging is recycled or biodegradable.</p></div>
+    <div class="value-card"><span class="value-icon">🌍</span><h3>Inclusive Beauty</h3><p>Shades and formulas for every skin tone on Earth.</p></div>
+  </div>
+  <div class="testimonials-wrap">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-title"><h2>Our Numbers</h2><div class="divider"></div></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num">200K+</div><div class="stat-lbl">Happy Customers</div></div>
+        <div class="stat-box"><div class="stat-num">150+</div><div class="stat-lbl">Products</div></div>
+        <div class="stat-box"><div class="stat-num">45+</div><div class="stat-lbl">Countries</div></div>
+        <div class="stat-box"><div class="stat-num">7</div><div class="stat-lbl">Years of Beauty</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG PAGE -->
+<div class="page" id="page-blog">
+  <div class="page-hero"><div class="eyebrow">Chrisa Editorial</div><h1>News &amp; Blog</h1><p>Beauty tips, trends, and stories from the Chrisa world.</p></div>
+  <section>
+    <div class="blog-grid">
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Skincare routine" loading="lazy"></div><div class="blog-body"><div class="blog-tag">Skincare</div><h3>The Secret to Glass Skin: Our 5-Step Routine</h3><p>Achieve that coveted luminous, poreless finish with our expertly curated regimen.</p><div class="blog-meta">March 12, 2025 · 4 min read</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="Makeup trends" loading="lazy"></div><div class="blog-body"><div class="blog-tag">Makeup</div><h3>Spring Makeup Trends You Need to Know</h3><p>Fresh pastels, dewy finishes, and graphic liners are taking center stage this season.</p><div class="blog-meta">March 5, 2025 · 3 min read</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&q=80" alt="Natural ingredients" loading="lazy"></div><div class="blog-body"><div class="blog-tag">Ingredients</div><h3>Why We Choose Plant-Based Formulas</h3><p>An inside look at how we source and select our natural ingredients responsibly.</p><div class="blog-meta">February 22, 2025 · 5 min read</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1592945403244-b3faa78dea85?w=600&q=80" alt="Fragrance layering" loading="lazy"></div><div class="blog-body"><div class="blog-tag">Fragrance</div><h3>The Art of Layering Scents</h3><p>Master the technique of fragrance layering for a signature scent that's uniquely you.</p><div class="blog-meta">February 14, 2025 · 3 min read</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Nail art" loading="lazy"></div><div class="blog-body"><div class="blog-tag">Nails</div><h3>Nail Art Techniques for Beginners</h3><p>From simple dots to intricate florals — we break it down step by beautiful step.</p><div class="blog-meta">February 8, 2025 · 4 min read</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1542897644-e54c93702643?w=600&q=80" alt="Sustainable packaging" loading="lazy"></div><div class="blog-body"><div class="blog-tag">Sustainability</div><h3>Our Journey to Zero-Waste Packaging</h3><p>How Chrisa is working toward a fully sustainable supply chain by 2027.</p><div class="blog-meta">January 30, 2025 · 6 min read</div></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <div class="page-hero"><div class="eyebrow">Get in Touch</div><h1>Contact Us</h1><p>Our beauty experts are here to help.</p></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Let's Talk Beauty</h2>
+      <p>Whether you have a product question, need a recommendation, or just want to share your Chrisa story — we're here.</p>
+      <div class="contact-item"><div class="ci-icon">📍</div><p>Location: Trieste, Italy</p></div>
+      <div class="contact-item"><div class="ci-icon">✉️</div><p>cobbinac8@gmail.com</p></div>
+      <div class="contact-item"><div class="ci-icon">📞</div><p>+00 000 000 000</p></div>
+      <div class="contact-item"><div class="ci-icon">🕐</div><p>Mon – Fri: 9am – 6pm CET</p></div>
+    </div>
+    <div class="contact-form">
+      <label>Your Name</label><input type="text" placeholder="e.g. Sofia Rossi">
+      <label>Email Address</label><input type="email" placeholder="sofia@example.com">
+      <label>Subject</label><select><option>Product Inquiry</option><option>Order Help</option><option>Press &amp; Media</option><option>Wholesale</option><option>Other</option></select>
+      <label>Message</label><textarea placeholder="Tell us how we can help..."></textarea>
+      <button class="btn-primary" onclick="toast('Message sent! We\'ll reply within 24 hours.')">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS=['All','Skincare','Makeup','Haircare','Bodycare','Fragrances','Accessories','Nailscare'];
+const PRODUCTS=[
+  {id:1,name:'Rose Glow Serum',cat:'Skincare',price:58,img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80',badge:'Best Seller',rating:5,reviews:312,desc:'A concentrated vitamin C serum infused with Bulgarian rose extract to brighten and firm skin. Reduces dark spots and improves radiance within 2 weeks.',ing:'Rose Extract, Vitamin C, Hyaluronic Acid, Niacinamide',isBest:true,isNew:false},
+  {id:2,name:'Velvet Lip Colour',cat:'Makeup',price:32,img:'https://images.unsplash.com/photo-1586495777744-4e6232bf2ebb?w=500&q=80',badge:'New',rating:5,reviews:187,desc:'A richly pigmented matte lip colour with a velvety finish. Long-lasting formula that keeps lips comfortable and moisturised all day.',ing:'Shea Butter, Vitamin E, Jojoba Oil, Natural Pigments',isBest:false,isNew:true},
+  {id:3,name:'Luminous Foundation',cat:'Makeup',price:48,img:'https://images.unsplash.com/photo-1631214524020-3c69b0e4e5f4?w=500&q=80',badge:null,rating:4,reviews:98,desc:'Buildable, skin-perfecting foundation with SPF 20. Available in 40 shades for every skin tone.',ing:'Hyaluronic Acid, SPF 20, Vitamin E',isBest:true,isNew:false},
+  {id:4,name:'Silk Hair Mask',cat:'Haircare',price:36,img:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=80',badge:'New',rating:5,reviews:144,desc:'A deeply nourishing hair mask with silk proteins and argan oil. Restores shine, reduces frizz, and repairs damage in one treatment.',ing:'Silk Protein, Argan Oil, Keratin, Biotin',isBest:false,isNew:true},
+  {id:5,name:'Jasmine Body Oil',cat:'Bodycare',price:42,img:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&q=80',badge:'Best Seller',rating:4,reviews:203,desc:'A luxurious dry body oil that absorbs instantly, leaving skin silky smooth and delicately scented with jasmine and sandalwood.',ing:'Jasmine Extract, Jojoba Oil, Rosehip, Vitamin E',isBest:true,isNew:false},
+  {id:6,name:'Rose Midnight Parfum',cat:'Fragrances',price:95,img:'https://images.unsplash.com/photo-1541643600914-78b084683702?w=500&q=80',badge:null,rating:5,reviews:76,desc:'A sensual floral fragrance with top notes of rose and bergamot, a heart of jasmine, and a warm base of amber and musk.',ing:'Rose Absolute, Bergamot, Jasmine, Amber, Musk',isBest:false,isNew:false},
+  {id:7,name:'Crystal Nail Set',cat:'Nailscare',price:28,img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80',badge:'New',rating:4,reviews:91,desc:'A set of 6 long-lasting nail polishes in seasonal shades. Chip-resistant formula with built-in top coat for salon-quality results.',ing:'Formaldehyde-Free Formula, Vitamin A, Biotin',isBest:false,isNew:true},
+  {id:8,name:'Jade Roller Set',cat:'Accessories',price:35,img:'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=500&q=80',badge:null,rating:5,reviews:155,desc:'Premium natural jade facial roller and gua sha set. Reduces puffiness, defines facial contours, and improves product absorption.',ing:'100% Natural Jade Stone, Stainless Steel',isBest:false,isNew:false},
+  {id:9,name:'Hydra Boost Moisturiser',cat:'Skincare',price:45,img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&q=80',badge:'Best Seller',rating:5,reviews:267,desc:'48-hour hydration moisturiser with ceramides and peptides. Strengthens the skin barrier and plumps fine lines.',ing:'Ceramides, Peptides, Hyaluronic Acid, Aloe Vera',isBest:true,isNew:false},
+  {id:10,name:'Glow Highlighter',cat:'Makeup',price:38,img:'https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?w=500&q=80',badge:'New',rating:4,reviews:62,desc:'A finely milled illuminating highlighter. Buildable from subtle sheen to intense radiance.',ing:'Pearl Powder, Mica, Vitamin C, Jojoba Beads',isBest:false,isNew:true},
+  {id:11,name:'Scalp Revival Tonic',cat:'Haircare',price:30,img:'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=500&q=80',badge:null,rating:4,reviews:88,desc:'A refreshing tonic that balances scalp oil production, soothes irritation, and promotes healthy hair growth.',ing:'Tea Tree Oil, Peppermint, Salicylic Acid, Zinc',isBest:false,isNew:false},
+  {id:12,name:'Shea Body Butter',cat:'Bodycare',price:26,img:'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=500&q=80',badge:'Best Seller',rating:5,reviews:198,desc:'Rich, whipped body butter with fair-trade shea and cocoa. Deeply moisturises and softens even the driest skin.',ing:'Shea Butter, Cocoa Butter, Coconut Oil, Lavender',isBest:true,isNew:false},
+];
+
+let activePage='home', activeShopCat='All', activeProdCat='All';
+let isDark=false, manualTheme=false, cartCount=0, backPage='home';
+
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el=document.getElementById('n-'+page);
+  if(el)el.classList.add('active');
+  activePage=page;
+  window.scrollTo(0,0);
+  if(page==='products')renderAll();
+  if(page==='shop'){renderShop();buildFilter('filter-shop',activeShopCat,filterShop);}
+}
+
+function shopCat(cat){activeShopCat=cat;go('shop');}
+
+function buildFilter(id,active,fn){
+  document.getElementById(id).innerHTML=CATS.map(c=>`<button class="filter-btn${c===active?' active':''}" onclick="${fn.name}('${c}')">${c}</button>`).join('');
+}
+
+function filterShop(cat){activeShopCat=cat;buildFilter('filter-shop',cat,filterShop);renderShop();}
+function filterAll(cat){activeProdCat=cat;buildFilter('filter-products',cat,filterAll);renderAll();}
+
+function card(p,back){
+  return`<div class="product-card" onclick="detail(${p.id},'${back}')">
+    <div class="product-img">${p.badge?`<div class="product-badge">${p.badge}</div>`:''}<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentElement.style.background='var(--bg3)'"></div>
+    <div class="product-info">
+      <div class="cat">${p.cat}</div>
+      <h3>${p.name}</h3>
+      <div class="stars">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)} <span style="font-family:Arial,sans-serif;font-size:11px;color:var(--text3)">(${p.reviews})</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+        <div class="price">€${p.price}</div>
+        <button class="add-btn" style="width:auto;padding:5px 12px;margin-top:0" onclick="event.stopPropagation();addCart('${p.name}')">+ Add</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBest(){document.getElementById('grid-best').innerHTML=PRODUCTS.filter(p=>p.isBest).map(p=>card(p,'home')).join('');}
+function renderNew(){document.getElementById('grid-new').innerHTML=PRODUCTS.filter(p=>p.isNew).map(p=>card(p,'home')).join('');}
+function renderShop(){document.getElementById('grid-shop').innerHTML=(activeShopCat==='All'?PRODUCTS:PRODUCTS.filter(p=>p.cat===activeShopCat)).map(p=>card(p,'shop')).join('');}
+function renderAll(){
+  buildFilter('filter-products',activeProdCat,filterAll);
+  document.getElementById('grid-all').innerHTML=(activeProdCat==='All'?PRODUCTS:PRODUCTS.filter(p=>p.cat===activeProdCat)).map(p=>card(p,'products')).join('');
+}
+
+function detail(id,back){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!p)return;
+  backPage=back||activePage;
+  document.getElementById('detailBack').onclick=()=>go(backPage);
+  const related=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3);
+  document.getElementById('detailContent').innerHTML=`
+    <div class="detail-grid">
+      <div class="detail-img-main"><img src="${p.img}" alt="${p.name}" onerror="this.parentElement.style.background='var(--bg3)'"></div>
+      <div class="detail-info">
+        <div class="cat-tag">${p.cat}</div>
+        <h1>${p.name}</h1>
+        <div class="stars" style="font-size:16px">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)} <span style="font-family:Arial,sans-serif;font-size:13px;color:var(--text3)">${p.reviews} reviews</span></div>
+        <div class="detail-price">€${p.price}.00</div>
+        <p class="detail-desc">${p.desc}</p>
+        <p class="detail-ing"><strong>Key Ingredients:</strong> ${p.ing}</p>
+        <div class="detail-actions">
+          <div class="qty"><button onclick="this.nextElementSibling.textContent=Math.max(1,+this.nextElementSibling.textContent-1)">−</button><span>1</span><button onclick="this.previousElementSibling.textContent=+this.previousElementSibling.textContent+1">+</button></div>
+          <button class="btn-primary" onclick="addCart('${p.name}')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)">
+      <h2 style="font-weight:400;font-size:1.2rem;margin-bottom:1rem">Customer Reviews (${p.reviews})</h2>
+      <div class="review-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><div class="avatar" style="width:30px;height:30px;font-size:12px">E</div><div><h4>Emma T.</h4><div class="stars" style="font-size:12px">${'★'.repeat(p.rating)}</div></div></div><p>"Absolutely love this. My skin has never looked better — I've repurchased three times!"</p></div>
+      <div class="review-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><div class="avatar" style="width:30px;height:30px;font-size:12px;background:linear-gradient(135deg,#a06a52,#c9937a)">M</div><div><h4>Maria V.</h4><div class="stars" style="font-size:12px">★★★★★</div></div></div><p>"Worth every cent. The texture is divine and it layers beautifully."</p></div>
+      <div class="review-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><div class="avatar" style="width:30px;height:30px;font-size:12px;background:linear-gradient(135deg,#8c5a42,#b5836a)">J</div><div><h4>Julia R.</h4><div class="stars" style="font-size:12px">★★★★☆</div></div></div><p>"Great product, fast shipping. Will definitely repurchase!"</p></div>
+    </div>
+    ${related.length?`<div style="margin-top:2.5rem"><h2 style="font-weight:400;font-size:1.2rem;margin-bottom:1.2rem">You May Also Like</h2><div class="products-grid">${related.map(r=>card(r,'detail')).join('')}</div></div>`:''}
+  `;
+  go('detail');
+}
+
+function addCart(name){
+  cartCount++;
+  document.getElementById('cartBtn').textContent=`Cart (${cartCount})`;
+  toast(`${name} added to cart!`);
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function applyTheme(){document.body.classList.toggle('dark',isDark);document.getElementById('themeBtn').textContent=isDark?'☀️ Day':'🌙 Night';}
+function toggleTheme(){isDark=!isDark;manualTheme=true;applyTheme();}
+function checkTime(){
+  const h=new Date().getHours();
+  const night=h<7||h>=20;
+  document.getElementById('timeBadge').textContent=night?'🌙':'☀️';
+  if(!manualTheme&&night!==isDark){isDark=night;applyTheme();}
+}
+
+checkTime();
+setInterval(checkTime,60000);
+renderBest();
+renderNew();
+buildFilter('filter-shop',activeShopCat,filterShop);
+renderShop();
+</script>
+</body>
+</html>
+
